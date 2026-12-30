@@ -12,7 +12,7 @@
   ],
   "requires": [],
   "guestflow": ">=3.18.0",
-  "sdk": "^2.99.0",
+  "sdk": "^2.100.0",
   "changelog": {
     "1.0.0": [
       "Première version publiée en paquet."
@@ -153,7 +153,7 @@
     ],
     "1.8.1": [
       "Dates annulées puis réservées à nouveau : seul le mail de la dernière réservation remplit la fiche.",
-      "Demande le SDK 2.99.0 de GuestFlow."
+      "Demande le SDK 2.100.0 de GuestFlow."
     ]
   }
 }
