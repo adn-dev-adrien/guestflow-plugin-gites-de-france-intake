@@ -1,7 +1,7 @@
 {
   "id": "gites-de-france-intake",
   "name": "Saisie Gîtes de France",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Remplit les fiches Gîtes de France depuis le mail de réservation de la centrale.",
   "icon": "mail",
   "group": "sales-channels",
@@ -12,7 +12,7 @@
   ],
   "requires": [],
   "guestflow": ">=3.18.0",
-  "sdk": "^2.100.0",
+  "sdk": "^2.102.0",
   "changelog": {
     "1.0.0": [
       "Première version publiée en paquet."
@@ -158,6 +158,10 @@
     "1.9.0": [
       "Le mail est relevé à l’arrivée de la réservation dans le calendrier, et non plus à intervalle fixe ; le réglage « Relève toutes les (heures) » disparaît.",
       "Demande le SDK 2.100.0 de GuestFlow."
+    ],
+    "1.9.1": [
+      "Compatible avec cette version de GuestFlow.",
+      "Demande le SDK 2.102.0 de GuestFlow."
     ]
   }
 }
