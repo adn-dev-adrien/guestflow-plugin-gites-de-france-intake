@@ -6,14 +6,10 @@
 
 const sdk = require('../sdk');
 const { table } = require('./intakesModel');
-const { createIntakeService } = require('./intakeService');
+const { createIntakeService, isGitesDeFrance } = require('./intakeService');
 
 const id = 'gites-de-france-intake';
 
-const validateHours = (v) => {
-  const n = Number(v);
-  return Number.isInteger(n) && n >= 1 && n <= 24 ? null : 'Une fréquence entre 1 et 24 heures.';
-};
 const validateGiteNumbers = (v) => {
   try {
     const map = JSON.parse(v || '{}');
@@ -32,7 +28,6 @@ function register(ctx) {
     { key: 'senderAddress', supportLocked: true, default: 'resa@gdf07.com' },
     { key: 'imapHost', supportLocked: true, default: '', validate: (v) => (!v || sdk.mailbox.resolveImapHost(ctx.core.settings.mailbox().host, v) === String(v).trim().toLowerCase() ? null : 'Un serveur du même domaine que le serveur d’envoi.') },
     { key: 'imapPort', supportLocked: true, default: '993' },
-    { key: 'pollEveryHours', default: '3', validate: validateHours },
     { key: 'giteNumbers', default: '{}', validate: validateMap },
     { key: 'autoApply', default: '1' },
     { key: 'senderDomains', supportLocked: true, default: '' },
@@ -74,7 +69,7 @@ function register(ctx) {
     },
   });
 
-  // Rule 31(c) — the guard lives in the SDK mount (specs/plugins/sdk-mail-intake-base.md rule 5); rule 2 — every `pollEveryHours`.
+  // Rule 31(c) — the guard lives in the SDK mount (specs/plugins/sdk-mail-intake-base.md rule 5); rule 2 — the mailbox is read when the calendar brings a booking.
   sdk.mailIntake.mount(ctx, {
     table,
     path: '/api/gdf-intake',
@@ -82,6 +77,7 @@ function register(ctx) {
     bootDelayMs: 2 * 60 * 1000,
     dataLabel: (n) => (n > 1 ? `${n} mails de réservation lus` : '1 mail de réservation lu'),
     createService,
+    isPlatform: isGitesDeFrance,
   });
 
   // specs/plugins/plugins-list-detail.md rule 16 — typed in the property sheet (declared last: the main mount stays the plugin's first).

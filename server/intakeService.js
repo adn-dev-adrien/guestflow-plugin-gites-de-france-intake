@@ -279,4 +279,4 @@ function createIntakeService(deps) {
   return { runPass, blockFor, applyFromBanner, dismiss: (id) => intakes.dismiss(id), attention: () => intakes.listAttention(now().toISOString()).map((intake) => ({ ...intake, senderLine: intake.status === 'proposed' && issueOf(intake) ? issueOf(intake).line : null })), isGitesDeFrance };
 }
 
-module.exports = { createIntakeService };
+module.exports = { createIntakeService, isGitesDeFrance };
