@@ -78,6 +78,7 @@ function register(ctx) {
     dataLabel: (n) => (n > 1 ? `${n} mails de réservation lus` : '1 mail de réservation lu'),
     createService,
     isPlatform: isGitesDeFrance,
+    mappingKey: 'giteNumbers',
   });
 
   // specs/plugins/plugins-list-detail.md rule 16 — typed in the property sheet (declared last: the main mount stays the plugin's first).
