@@ -1,1 +1,0 @@
-- Le mail est relevé à l’arrivée de la réservation dans le calendrier, et non plus à intervalle fixe ; le réglage « Relève toutes les (heures) » disparaît.
